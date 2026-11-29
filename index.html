@@ -990,6 +990,14 @@ function renderNet0(){
   const body=$('netBody');
   document.querySelectorAll('#netTabs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===netUI.tab)));
   netMsg('');
+  const connected=!!(NET.t&&NET.peer);
+  $('netTabs').hidden=connected;
+  if(connected){
+    body.innerHTML='<p class="hint">Ви підключені до суперника. Можна зіграти ще одну партію з ним або від’єднатися й знайти іншого суперника.</p><button class="btn primary" id="nRematch">Нова партія з цим суперником</button><button class="btn" id="nLeave">Від’єднатися й знайти іншого</button>';
+    $('nRematch').onclick=()=>{$('netBox').hidden=true;startOnline(netUI.color);};
+    $('nLeave').onclick=()=>{netClose();if(G.mode==='online')G.mode='pvp';save();render();renderNet();};
+    return;
+  }
   if(BUILD==='artifact'){
     if(netUI.tab==='host'){
       body.innerHTML=NET.code?
@@ -1058,7 +1066,6 @@ function renderNetBack(){
 }
 function openNet(color){
   netUI.color=color;NET.code=NET.code&&NET.t?NET.code:'';
-  if(NET.t&&NET.peer){startOnline(color);return;}
   $('netBox').hidden=false;renderNet();
 }
 document.querySelectorAll('#netTabs button').forEach(b=>b.onclick=()=>{netUI.tab=b.dataset.v;renderNet();});
