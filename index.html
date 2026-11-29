@@ -1038,6 +1038,8 @@ function renderNet0(){
     body.innerHTML='<p class="hint">Вставте код гри, який вам надіслав друг, і створіть код у відповідь. Надішліть його другові.</p>'+
       '<label>Код від друга</label><textarea class="code" id="theirCode" placeholder="Вставте код гри"></textarea><button class="btn primary" id="nJoin">Створити відповідь</button><div id="joinOut" hidden></div>';
     $('nJoin').onclick=async()=>{
+      const v0=$('theirCode').value.trim();
+      if(window.Peer&&/^#?[a-z0-9]{5}$/i.test(v0)){netUI.manual=false;netUI.tab='join';renderNet();joinByCode(v0);return;}
       if(netUI.busy)return;netUI.busy=true;netMsg('Готуємо відповідь…');
       try{
         netClose();const r=await rtcJoin($('theirCode').value);NET.t=r.t;NET.role='guest';
