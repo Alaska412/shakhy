@@ -198,6 +198,7 @@ textarea,input{user-select:text;-webkit-user-select:text;font:inherit;color:var(
     <div class="seg" id="netTabs"><button data-v="host">Створити гру</button><button data-v="join">Приєднатися</button></div>
     <div id="netBody"></div>
     <div id="netMsg" class="hint" aria-live="polite"></div>
+    <button class="linkbtn" id="netModes">← Інші режими: гра з комп’ютером, удвох</button>
     <button class="btn" id="netClose">Закрити</button>
   </div>
 </div>
@@ -537,7 +538,7 @@ function render(){
     const diff=(val(color)-val(opp))/100;
     el.innerHTML=lost(opp).map(t=>pieceSVG(opp,t)).join('')+(diff>0?'<span class="adv">+'+diff+'</span>':'');
     const name=(G.mode==='ai'||G.mode==='online')?(color===G.human?'Ви':(G.mode==='online'?'Суперник':'Комп’ютер')):(color==='w'?'Білі':'Чорні');
-    nmEl.textContent=name+' · '+(color==='w'?'білі':'чорні');
+    nmEl.textContent=(G.mode==='pvp')?name:name+' · '+(color==='w'?'білі':'чорні');
   };
   fill($('cTop'),$('nTop'),top,bot);fill($('cBot'),$('nBot'),bot,top);
   $('bUndo').disabled=G.mode==='online'||G.busy||G.hist.length<(G.mode==='ai'&&G.human==='b'?3:2);
@@ -1070,6 +1071,7 @@ function openNet(color){
 }
 document.querySelectorAll('#netTabs button').forEach(b=>b.onclick=()=>{netUI.tab=b.dataset.v;renderNet();});
 $('netClose').onclick=()=>{$('netBox').hidden=true;};
+$('netModes').onclick=()=>{$('netBox').hidden=true;ns.mode='ai';syncSheet();$('sheet').hidden=false;};
 
 /* ---------- Інтерфейс ---------- */
 $('bUndo').onclick=undo;
